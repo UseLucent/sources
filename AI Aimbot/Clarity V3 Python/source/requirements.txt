@@ -1,0 +1,14 @@
+opencv-python
+numpy
+onnxruntime-directml
+mss
+PySide6
+pyserial
+keyboard
+pynput
+requests
+cryptography
+vgamepad
+pygame
+bettercam
+keyauth

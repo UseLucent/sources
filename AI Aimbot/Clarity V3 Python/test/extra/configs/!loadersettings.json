@@ -1,0 +1,6 @@
+{
+    "targetfps": 240,
+    "arduino": false,
+    "arduinocom": "COM1",
+    "makcu": false
+}

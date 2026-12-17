@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./.venv/Scripts/python.exe -)",
+      "Bash(py -3.10 -m nuitka --version)",
+      "Bash(SP=\"C:/Users/lnnr/AppData/Local/Programs/Python/Python310/lib/site-packages\"; echo \"=== who imports comtypes \\(top-level, excluding comtypes itself\\) ===\"; grep -rln \"import comtypes\" \"$SP\" --include=*.py 2>/dev/null | grep -vi \"/comtypes/\" | head -20; echo \"=== does vgamepad import comtypes? ===\"; grep -rn \"comtypes\" \"$SP/vgamepad\" 2>/dev/null | head)",
+      "Bash(cd \"C:/Users/lnnr/Downloads/Fortnite-Neural-Network-Cheat-main/Fortnite-Neural-Network-Cheat-main\" && echo \"=== tree \\(depth 3, no .git\\) ===\" && find . -not -path './.git/*' -maxdepth 3 | sort | head -120)"
+    ]
+  }
+}
