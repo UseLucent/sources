@@ -1,0 +1,13 @@
+{
+  "name": "aim_response_in",
+  "kind": "f64[]",
+  "dtype": "f64",
+  "tolerance": 0.0,
+  "note": "x_err,y_err per step - replay these",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 4096,
+  "shape": [
+    256,
+    2
+  ]
+}

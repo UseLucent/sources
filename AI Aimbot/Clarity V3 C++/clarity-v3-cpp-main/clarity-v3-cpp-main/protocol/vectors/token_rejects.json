@@ -1,0 +1,193 @@
+{
+  "kind": "token_rejects",
+  "note": "spec \u00a73. Every case must be rejected by the *stated* check, not by an accidental signature failure - only wrong_key is a signature failure.",
+  "pubkey_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "cases": [
+    {
+      "name": "tampered_payload",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "9999999999999999999",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjEsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiOTk5OTk5OTk5OTk5OTk5OTk5OSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "b808f5b82b2b57f0a329a95bd37f22c447954c730b086665e628f398a948e988fb1007a5f83dfce126732507fb1acd6937abcc78b03a543632e8fcf580b23708",
+      "signature_valid": false,
+      "expect": {
+        "verify_ok": false,
+        "reason": "signature does not cover the modified body"
+      }
+    },
+    {
+      "name": "wrong_key",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjEsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "45e6e525e997f5142d3d718663ccfb5f01c8b5d2745a99befbed151c7b5a4ef2d090eb03dfab87fe2c48a03714c06a9b08e8e77fab2c1d74d32b7f3f3cc47f0c",
+      "signature_valid": false,
+      "expect": {
+        "verify_ok": false,
+        "reason": "signed by a key the client does not embed"
+      }
+    },
+    {
+      "name": "expired",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000000001,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDAwMDAwMSwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjEsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "92ea97afd5d126c462671bb44df206e639f837d7d2e1e42a479fb12cbdfbba1b6b38b3af1f7ae523910edd80af8de6bea1936f476c512c47c21d6178c04a6f0f",
+      "signature_valid": true,
+      "expect": {
+        "verify_ok": false,
+        "reason": "exp <= server_time"
+      },
+      "server_time_ms": 1760000001000
+    },
+    {
+      "name": "nonce_mismatch",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "__________________________________________8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX184IiwicHJvdG8iOjEsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "ee71df9f68cf79f6d02b3b4038848b15298d9d5ed540d2846dd9dd712026ac49301889622188ae965a4be3d89b79fe0fbdf39b87fd2502eb9e36c2a47296ba0e",
+      "signature_valid": true,
+      "expect": {
+        "verify_ok": false,
+        "reason": "token nonce != the one this session sent"
+      },
+      "client_nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "name": "hwid_mismatch",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "65671af74978de89e7a09c31eb6292bd8affd84dd07479d8f8e73f9dab9a2c98",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6IjY1NjcxYWY3NDk3OGRlODllN2EwOWMzMWViNjI5MmJkOGFmZmQ4NGRkMDc0NzlkOGY4ZTczZjlkYWI5YTJjOTgiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjEsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "82cbba576f8b756705ded3fe78cd32d6f56a43f6070208fe31232d57e60e7a0c693e6db5611d22bc09a3948ede74e6d234643d655913ec1cc805cd744e559606",
+      "signature_valid": true,
+      "expect": {
+        "verify_ok": false,
+        "reason": "token hwid != local fingerprint"
+      },
+      "client_hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791"
+    },
+    {
+      "name": "sid_mismatch",
+      "payload": {
+        "proto": 1,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "b3RoZXItc2Vzc2lvbg",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjEsInNpZCI6ImIzUm9aWEl0YzJWemMybHZiZyIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "7826a7c2a046391763e6997e49ff7a5fc425348b3e1b7e480032237337e38e36ea79eb13250ef0db632c0d26f228149ad910f4377e7527aecf2dede645447f06",
+      "signature_valid": true,
+      "expect": {
+        "verify_ok": false,
+        "reason": "token sid != session the client holds"
+      },
+      "client_sid": "c2lkLXNlc3Npb24tYQ"
+    },
+    {
+      "name": "proto_ahead",
+      "payload": {
+        "proto": 2,
+        "kid": "k1",
+        "sub": "1182736450192837465",
+        "sid": "c2lkLXNlc3Npb24tYQ",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "hwid": "ef2a8aa6d5636c0558ec8063949ccfe351ff096aa99a690e4fc73bb6d35ff791",
+        "sk": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "ent": [
+          "pro"
+        ],
+        "iat": 1760000000000,
+        "exp": 1760000060000,
+        "ver": "3.2.1",
+        "state": "active"
+      },
+      "segment_b64": "eyJlbnQiOlsicHJvIl0sImV4cCI6MTc2MDAwMDA2MDAwMCwiaHdpZCI6ImVmMmE4YWE2ZDU2MzZjMDU1OGVjODA2Mzk0OWNjZmUzNTFmZjA5NmFhOTlhNjkwZTRmYzczYmI2ZDM1ZmY3OTEiLCJpYXQiOjE3NjAwMDAwMDAwMDAsImtpZCI6ImsxIiwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4IiwicHJvdG8iOjIsInNpZCI6ImMybGtMWE5sYzNOcGIyNHRZUSIsInNrIjoiQXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdyIsInN0YXRlIjoiYWN0aXZlIiwic3ViIjoiMTE4MjczNjQ1MDE5MjgzNzQ2NSIsInZlciI6IjMuMi4xIn0",
+      "sig_hex": "658cdc0aa8d6af9b878462def1090d0b9da1cada668a6ad60b649e3ead5fdfcdf24d4b9ffb3176cca00e7b6b3c79cc191564216b8421718a8cbbca6c9790d302",
+      "signature_valid": true,
+      "expect": {
+        "verify_ok": false,
+        "reason": "proto > client's supported version"
+      }
+    }
+  ]
+}

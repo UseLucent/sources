@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7A5E1F20-0C11-4F0B-9C7E-1B5D3A9E4C01}</ProjectGuid>
+    <RootNamespace>clarity</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='RelWithDebInfo'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)build\msbuild\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\msbuild\obj\$(Configuration)\</IntDir>
+    <TargetName>Clarity</TargetName>
+    <ClarityRoot>$(SolutionDir)</ClarityRoot>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ClarityRoot)client;$(ClarityRoot)third_party\onnxruntime\include;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\include;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\include\QtCore;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\include\QtGui;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\include\QtWidgets;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\include\QtSvg;$(ClarityRoot)third_party\vcpkg_installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CLARITY_VERSION="3.0.0";CLARITY_VERSION_MAJOR=3;CLARITY_VERSION_MINOR=0;CLARITY_VERSION_PATCH=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(ClarityRoot)third_party\onnxruntime\bin;$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\lib;$(ClarityRoot)third_party\vcpkg_installed\x64-windows\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Qt6Widgets.lib;Qt6Svg.lib;Qt6Gui.lib;Qt6Core.lib;Qt6EntryPoint.lib;shell32.lib;onnxruntime.lib;libsodium.lib;bcrypt.lib;d3d11.lib;dxgi.lib;winmm.lib;ws2_32.lib;iphlpapi.lib;hid.lib;setupapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)" mkdir "$(OutDir)"
+copy /y "$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\bin\Qt6*.dll" "$(OutDir)" &gt;nul
+xcopy /y /q "$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\plugins\platforms\*.dll" "$(OutDir)platforms\" &gt;nul
+if not exist "$(OutDir)platforms" mkdir "$(OutDir)platforms"
+xcopy /y /q "$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\plugins\platforms\*.dll" "$(OutDir)platforms\" &gt;nul
+xcopy /y /q "$(ClarityRoot)third_party\Qt\6.8.3\msvc2022_64\plugins\imageformats\*.dll" "$(OutDir)imageformats\" &gt;nul
+copy /y "$(ClarityRoot)third_party\onnxruntime\bin\*.dll" "$(OutDir)" &gt;nul
+if exist "$(ClarityRoot)assets" xcopy /y /e /q /i "$(ClarityRoot)assets" "$(OutDir)assets\" &gt;nul</Command>
+      <Message>staging Qt/onnxruntime next to Clarity.exe</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>Qt6EntryPointd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='RelWithDebInfo'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="$(ClarityRoot)client\core\version.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\crypto.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\config.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\colour.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\keycodes.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\hwid.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\model_crypto.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\dxgi.cpp">
+      <ObjectFileName>$(IntDir)core_dxgi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(ClarityRoot)client\core\timing.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\core\streamproof.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\aim\response.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\aim\autofire.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\aim\curve.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\detect\postprocess.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\detect\track.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\capture\capture.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\capture\dxgi.cpp">
+      <ObjectFileName>$(IntDir)capture_dxgi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(ClarityRoot)client\payload\capture\gdi.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\capture\worker.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\sendinput.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\serial.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\udp_vpad.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\usb_hid.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\rawhid.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\input\factory.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\inference\preprocess.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\inference\session.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\render\annotate.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\payload\runtime\runtime.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\gui\theme.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\gui\widgets.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\gui\gen\widgets_moc.cpp" />
+    <ClCompile Include="$(ClarityRoot)client\gui\main.cpp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="$(ClarityRoot)client\core\ipc.h" />
+    <ClInclude Include="$(ClarityRoot)client\gui\widgets.h" />
+    <ClInclude Include="$(ClarityRoot)client\gui\theme.h" />
+    <ClInclude Include="$(ClarityRoot)client\payload\runtime\runtime.h" />
+    <ClInclude Include="$(ClarityRoot)client\payload\runtime\channels.h" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

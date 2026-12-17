@@ -1,0 +1,5 @@
+{
+  "index": 0,
+  "name": "NVIDIA GeForce RTX 5070",
+  "note": "this machine only; the C++ side asserts the same call is sane"
+}

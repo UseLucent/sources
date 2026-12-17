@@ -1,0 +1,9 @@
+{
+  "name": "postprocess",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "postprocess + NMS. `native` maps case -> kept boxes in order. Scores use >= for the mask and > inside suppression, as the oracle does.",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 1983
+}

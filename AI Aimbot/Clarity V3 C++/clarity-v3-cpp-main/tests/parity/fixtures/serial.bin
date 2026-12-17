@@ -1,0 +1,185 @@
+{
+  "steps": [
+    [
+      "move",
+      4,
+      9
+    ],
+    [
+      "move",
+      -300,
+      700
+    ],
+    [
+      "move",
+      0,
+      0
+    ],
+    [
+      "click",
+      "left",
+      0
+    ],
+    [
+      "click",
+      "right",
+      0
+    ],
+    [
+      "move",
+      1,
+      -1
+    ]
+  ],
+  "cases": [
+    {
+      "backend": "makcu",
+      "steps": [
+        [
+          "move",
+          4,
+          9
+        ],
+        [
+          "move",
+          -300,
+          700
+        ],
+        [
+          "move",
+          0,
+          0
+        ],
+        [
+          "click",
+          "left",
+          0
+        ],
+        [
+          "click",
+          "right",
+          0
+        ],
+        [
+          "move",
+          1,
+          -1
+        ]
+      ],
+      "writes_hex": [
+        "4d203420390a",
+        "4d202d333030203730300a",
+        "4d203020300a",
+        "4320310a",
+        "4320310a",
+        "4d2031202d310a"
+      ],
+      "logs": [],
+      "available_before_reset": true,
+      "available_after_reset": false,
+      "closed": true
+    },
+    {
+      "backend": "arduino",
+      "steps": [
+        [
+          "move",
+          4,
+          9
+        ],
+        [
+          "move",
+          -300,
+          700
+        ],
+        [
+          "move",
+          0,
+          0
+        ],
+        [
+          "click",
+          "left",
+          0
+        ],
+        [
+          "click",
+          "right",
+          0
+        ],
+        [
+          "move",
+          1,
+          -1
+        ]
+      ],
+      "writes_hex": [
+        "aa04000900",
+        "aad4febc02",
+        "aa00000000",
+        "aa0100ffff"
+      ],
+      "logs": [],
+      "available_before_reset": true,
+      "available_after_reset": false,
+      "closed": true
+    },
+    {
+      "backend": "rp2040",
+      "steps": [
+        [
+          "move",
+          4,
+          9
+        ],
+        [
+          "move",
+          -300,
+          700
+        ],
+        [
+          "move",
+          0,
+          0
+        ],
+        [
+          "click",
+          "left",
+          0
+        ],
+        [
+          "click",
+          "right",
+          0
+        ],
+        [
+          "move",
+          1,
+          -1
+        ]
+      ],
+      "writes_hex": [
+        "342c390a",
+        "2d3330302c3730300a",
+        "302c300a",
+        "312c2d310a"
+      ],
+      "logs": [],
+      "available_before_reset": true,
+      "available_after_reset": false,
+      "closed": true
+    }
+  ],
+  "connect_failure": {
+    "logs": [
+      "[Serial] Failed to open COM99: access denied"
+    ],
+    "available": false
+  },
+  "write_failure": {
+    "logs": [
+      "[Arduino] Move error: write timeout"
+    ]
+  },
+  "baudrate": 115200
+}

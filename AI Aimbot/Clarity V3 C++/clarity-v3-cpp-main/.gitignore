@@ -1,0 +1,34 @@
+# --- build output ---
+build/
+out/
+cmake-build-*/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+!third_party/**/*.dll
+!third_party/vcpkg_installed/**/*.lib
+
+# --- toolchains fetched by tools/fetch-deps.ps1 ---
+third_party/vcpkg/
+third_party/Qt/
+third_party/onnxruntime/
+
+# --- ide / os ---
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.user
+
+# --- python (oracle tooling) ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- local scratch ---
+scratch/
+*.log

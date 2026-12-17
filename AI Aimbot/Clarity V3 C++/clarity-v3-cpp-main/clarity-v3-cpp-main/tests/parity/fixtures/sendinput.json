@@ -1,0 +1,9 @@
+{
+  "name": "sendinput",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "one hex blob per SendInput call = the whole INPUT struct; the buffer's dx/dy persist across clicks by design",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 1605
+}

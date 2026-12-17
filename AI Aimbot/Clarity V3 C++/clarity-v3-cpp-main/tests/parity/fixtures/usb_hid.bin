@@ -1,0 +1,100 @@
+{
+  "node": "aabbccddeeff",
+  "calls": [
+    {
+      "op": "NewUSBServer",
+      "addr": null,
+      "connection_timeout_ms": 30000,
+      "device_handler_connect_timeout_ms": 5000,
+      "write_batch_flush_interval_ms": 1,
+      "attempt": 1
+    },
+    {
+      "op": "NewUSBServer",
+      "addr": "0.0.0.0:3243",
+      "connection_timeout_ms": 30000,
+      "device_handler_connect_timeout_ms": 5000,
+      "write_batch_flush_interval_ms": 1,
+      "attempt": 2
+    },
+    {
+      "op": "CreateUSBBus",
+      "server": 4096
+    },
+    {
+      "op": "CreateMouseDevice",
+      "server": 4096,
+      "bus": 8192,
+      "port": 1,
+      "vid": 3141,
+      "pid": 57470
+    },
+    {
+      "op": "SetMouseDeviceState",
+      "dev": 12288,
+      "buttons": 255,
+      "dx": 5,
+      "dy": -6,
+      "wheel": 0,
+      "pan": 0
+    },
+    {
+      "op": "SetMouseDeviceState",
+      "dev": 12288,
+      "buttons": 1,
+      "dx": 32767,
+      "dy": -32767,
+      "wheel": 32767,
+      "pan": 0
+    },
+    {
+      "op": "SetMouseDeviceState",
+      "dev": 12288,
+      "buttons": 2,
+      "dx": 0,
+      "dy": 0,
+      "wheel": -32767,
+      "pan": 0
+    },
+    {
+      "op": "RemoveMouseDevice",
+      "dev": 12288
+    },
+    {
+      "op": "RemoveUSBBus",
+      "server": 4096,
+      "bus": 8192
+    },
+    {
+      "op": "CloseUSBServer",
+      "server": 4096
+    }
+  ],
+  "logs": [
+    "[ClarityAim] init start (passthrough=ON)",
+    "[ClarityAim] loading DLL: C:\\fake\\hc.dll",
+    "[ClarityAim] DLL loaded, all exports resolved",
+    "[ClarityAim] port 3241 busy - retrying on 3243\u2026",
+    "[ClarityAim] USB server up on port 3243",
+    "[ClarityAim] USB bus created (id=8192)",
+    "[ClarityAim] virtual mouse created - waiting 1.5s for Windows to enumerate it\u2026",
+    "sleep 1.5",
+    "[ClarityAim] virtual mouse enumerated",
+    "passthrough-stub",
+    "[ClarityAim] READY - dll=hc.dll vid=0C45 pid=E07E",
+    "[ClarityAim] mode: PASSTHROUGH - your real mouse is captured and merged with AI aim through the one virtual mouse; hide your real mouse from the game with HidHide.",
+    "[ClarityAim] first movement injected OK - device is live",
+    "[ClarityAim] closed (device + server torn down)"
+  ],
+  "button_lookup": {
+    "left": 1,
+    "right": 2,
+    "middle": 4,
+    "back": 8,
+    "forward": 16,
+    "bogus": 1
+  },
+  "state_size": 10,
+  "state_dx_offset": 2,
+  "available_after_reset": false
+}

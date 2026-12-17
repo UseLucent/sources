@@ -1,0 +1,9 @@
+{
+  "name": "model_crypto",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "decrypt_model_file: [iv][ciphertext], PKCS7, errors on bad pad",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 8109
+}

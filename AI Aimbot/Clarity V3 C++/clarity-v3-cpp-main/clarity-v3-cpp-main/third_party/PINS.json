@@ -1,0 +1,14 @@
+﻿{
+    "ort":  {
+                "version":  "1.23.0",
+                "sha256":  "A33EC2382B3C440BAB74042A135733BB6E5085F293B908D3997688A58FE307E7",
+                "directml_sha256":  "4E7CB7DDCE8CF837A7A75DC029209B520CA0101470FCDF275C1F49736A3615B9",
+                "package":  "Microsoft.ML.OnnxRuntime.DirectML",
+                "url":  "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.23.0/microsoft.ml.onnxruntime.directml.1.23.0.nupkg",
+                "directml":  "1.15.4"
+            },
+    "qt":  {
+               "version":  "6.8.3",
+               "arch":  "win64_msvc2022_64"
+           }
+}

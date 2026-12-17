@@ -1,0 +1,9 @@
+{
+  "name": "keycodes_vk",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "_VK_KEY_NAMES + the lower/strip normalisation key_held applies; mouse_names is _MOUSE_HOTKEY_NAMES",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 2009
+}

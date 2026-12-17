@@ -1,0 +1,9 @@
+{
+  "name": "usb_hid",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "fake DLL; the first NewUSBServer fails to force the 3241->3243 retry. Emit clamps and the teardown order are the parity surface.",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 2406
+}

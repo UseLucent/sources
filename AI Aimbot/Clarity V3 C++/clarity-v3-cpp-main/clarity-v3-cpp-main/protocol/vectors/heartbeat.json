@@ -1,0 +1,9 @@
+{
+  "kind": "heartbeat",
+  "note": "spec \u00a75.2. response = HMAC-SHA256(sk, challenge || le64(server_time))",
+  "sk_hex": "01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979c",
+  "challenge_hex": "07121d28333e49545f6a75808b96a1acb7c2cdd8e3eef9040f1a25303b46515c",
+  "server_time": 1760000123000,
+  "message_hex": "07121d28333e49545f6a75808b96a1acb7c2cdd8e3eef9040f1a25303b46515c78a02ec899010000",
+  "response_hex": "6da826580d76bfdbfcd868becc175cf96bd6eb87d5c0d9cf45afd7062f0bea1a"
+}

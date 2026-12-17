@@ -1,0 +1,9 @@
+{
+  "name": "udp_vpad",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "datagrams are '<sx:.4f>,<sy:.4f>,0.0'; reset sends its zero packet then closes; there is no zero-delta guard",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 5199
+}

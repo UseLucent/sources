@@ -1,0 +1,123 @@
+Package: vcpkg-cmake
+Version: 2025-08-07
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 856196196558e7266f7954262ea81583ecb6ab6b5c4dd8aef51038588a0a23da
+Status: install ok installed
+
+Package: vcpkg-cmake-get-vars
+Version: 2025-05-29
+Depends: vcpkg-cmake
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 0cd30ea59c0076191bb20535bc6e3544d323aeacdf433d1ffe1657d7c561253a
+Status: install ok installed
+
+Package: vcpkg-tool-meson
+Version: 1.9.0
+Port-Version: 10
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-windows
+Multi-Arch: same
+Abi: b8c001cb3c2c510944e575ca64fc924e0fb82f5c1a57c1841f3d26af0120a5f0
+Description: Meson build system
+Status: install ok installed
+
+Package: pkgconf
+Version: 3.0.3
+Port-Version: 1
+Depends: vcpkg-tool-meson
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7ea8b16ba28326c5305fd0182886491a99baca65c5bb459708ffc45f96ac1c50
+Description: pkgconf is a program which helps to configure compiler and linker flags for development libraries. It is similar to pkg-config from freedesktop.org.
+Status: install ok installed
+
+Package: vcpkg-pkgconfig-get-modules
+Version: 2024-04-03
+Depends: pkgconf
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 44a739d5c948e523c7cf3e180244152178976be67408283494813453c6681b3f
+Status: install ok installed
+
+Package: vcpkg-msbuild
+Version: 2023-08-08
+Depends: vcpkg-cmake-get-vars, vcpkg-pkgconfig-get-modules
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 28e5234333e9f1b195fae7d2587fda4043da98a7ecd7320920fc0fad64a82910
+Status: install ok installed
+
+Package: vcpkg-make
+Version: 2026-07-09
+Port-Version: 1
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-windows
+Multi-Arch: same
+Abi: de4d00d6c19ed633192252cb1cd5b80cd522df092f25469382c22e67cd239686
+Status: install ok installed
+
+Package: libsodium
+Version: 1.0.22
+Port-Version: 1
+Depends: vcpkg-cmake-get-vars, vcpkg-make, vcpkg-msbuild
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7990cd7d27bffd7b5569870b819ab0cbbb50316ba5bdd63716fbb2ffe9e8e4f1
+Description: A modern and easy-to-use crypto library
+Status: install ok installed
+
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-windows
+Multi-Arch: same
+Abi: de41416ba8b1ee545043c3544101032dcb7a1dee4daa58d0ccb5124c3943476b
+Status: install ok installed
+
+Package: nlohmann-json
+Version: 3.12.0
+Port-Version: 2
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: b7cec678b88137e6b7aca560c253817404b142024074d3677274ce31cd63851d
+Description: JSON for Modern C++
+Status: install ok installed
+
+Package: fmt
+Version: 12.2.0
+Port-Version: 1
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: c431ef6112161c0fea982f9b664575b0f0ca61afa3853afeed97554862ecc81c
+Description: {fmt} is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.
+Status: install ok installed
+
+Package: spdlog
+Version: 1.17.0
+Port-Version: 1
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: da4e65b183910494b74b4f53d7e0d71a59bc8ad3a2aaef425b1bcbb5d3c9ec8f
+Description: Very fast, header-only/compiled, C++ logging library.
+Default-Features: fmt, tz-offset
+Status: install ok installed
+
+Package: spdlog
+Feature: fmt
+Depends: fmt
+Architecture: x64-windows
+Multi-Arch: same
+Description: Use fmt library
+Status: install ok installed
+
+Package: spdlog
+Feature: tz-offset
+Architecture: x64-windows
+Multi-Arch: same
+Description: Omit %z timezone offset (use on platforms without tm_gmtoff)
+Status: install ok installed
+

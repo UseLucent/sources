@@ -1,0 +1,13 @@
+{
+  "name": "aim_reset",
+  "kind": "f64[]",
+  "dtype": "f64",
+  "tolerance": 1e-12,
+  "note": "one sample inside the deadzone after reset -> 0,0",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 16,
+  "shape": [
+    1,
+    2
+  ]
+}

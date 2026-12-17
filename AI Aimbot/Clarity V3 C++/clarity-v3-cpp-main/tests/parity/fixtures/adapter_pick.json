@@ -1,0 +1,9 @@
+{
+  "name": "adapter_pick",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "DXGI adapter pick for DirectML",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 128
+}

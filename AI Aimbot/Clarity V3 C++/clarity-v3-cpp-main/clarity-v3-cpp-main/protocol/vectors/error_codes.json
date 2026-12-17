@@ -1,0 +1,50 @@
+{
+  "kind": "error_codes",
+  "note": "spec \u00a77. Client must map every code to the stated action.",
+  "codes": [
+    {
+      "code": "pending",
+      "http": 200
+    },
+    {
+      "code": "no_license",
+      "http": 403
+    },
+    {
+      "code": "banned",
+      "http": 403
+    },
+    {
+      "code": "suspended",
+      "http": 403
+    },
+    {
+      "code": "session_superseded",
+      "http": 409
+    },
+    {
+      "code": "session_expired",
+      "http": 401
+    },
+    {
+      "code": "bad_response",
+      "http": 401
+    },
+    {
+      "code": "device_mismatch",
+      "http": 403
+    },
+    {
+      "code": "outdated",
+      "http": 426
+    },
+    {
+      "code": "rate_limited",
+      "http": 429
+    },
+    {
+      "code": "key_required",
+      "http": 403
+    }
+  ]
+}

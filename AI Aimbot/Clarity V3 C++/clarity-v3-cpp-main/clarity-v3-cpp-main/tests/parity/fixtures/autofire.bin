@@ -1,0 +1,116 @@
+{
+  "settle_s": 0.055,
+  "pump_s": 0.15,
+  "steps": [
+    [
+      0.0,
+      true,
+      false,
+      true,
+      false,
+      "disabled"
+    ],
+    [
+      0.02,
+      true,
+      true,
+      false,
+      false,
+      "not held"
+    ],
+    [
+      0.04,
+      true,
+      true,
+      true,
+      false,
+      "arm (first on-target frame)"
+    ],
+    [
+      0.06,
+      false,
+      true,
+      true,
+      false,
+      "slip off target"
+    ],
+    [
+      0.08,
+      true,
+      true,
+      true,
+      false,
+      "rearm"
+    ],
+    [
+      0.1,
+      true,
+      true,
+      true,
+      false,
+      "before settle"
+    ],
+    [
+      0.14,
+      true,
+      true,
+      true,
+      false,
+      "settle reached -> fire"
+    ],
+    [
+      0.2,
+      true,
+      true,
+      true,
+      false,
+      "semi: no second shot"
+    ],
+    [
+      0.3,
+      true,
+      true,
+      true,
+      true,
+      "auto: pump"
+    ],
+    [
+      0.5,
+      true,
+      true,
+      true,
+      true,
+      "auto: pump again"
+    ],
+    [
+      0.51,
+      true,
+      true,
+      true,
+      true,
+      "too early for a pump"
+    ],
+    [
+      0.8,
+      true,
+      false,
+      true,
+      true,
+      "disabled mid-stream"
+    ]
+  ],
+  "fired": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false
+  ]
+}

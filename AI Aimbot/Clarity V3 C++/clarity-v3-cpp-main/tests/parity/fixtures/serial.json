@@ -1,0 +1,9 @@
+{
+  "name": "serial",
+  "kind": "json",
+  "dtype": "f32",
+  "tolerance": 0.0,
+  "note": "wire bytes per dialect; serial has no zero guard and arduino/RP2040 clicks are no-ops",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 2723
+}

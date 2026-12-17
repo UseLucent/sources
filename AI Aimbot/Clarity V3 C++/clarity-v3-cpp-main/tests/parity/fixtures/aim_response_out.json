@@ -1,0 +1,13 @@
+{
+  "name": "aim_response_out",
+  "kind": "f64[]",
+  "dtype": "f64",
+  "tolerance": 1e-09,
+  "note": "AimController.compute dx,dy - centre 240, strength/smoothing from Config defaults; deadzone+micro+curve+smooth all exercised",
+  "oracle_commit": "88c854343f8c114662f2f21e2a4a1714759402c9",
+  "payload_bytes": 4096,
+  "shape": [
+    256,
+    2
+  ]
+}

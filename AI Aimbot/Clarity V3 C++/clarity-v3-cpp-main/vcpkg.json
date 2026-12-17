@@ -1,0 +1,10 @@
+{
+  "$comment": "Dependency manifest. Qt6 and onnxruntime are NOT here - they are fetched as pinned prebuilts by tools/fetch-deps.ps1 (see docs/DECISIONS.md D7).",
+  "name": "clarity-v3",
+  "version": "3.0.0",
+  "dependencies": [
+    "libsodium",
+    "nlohmann-json",
+    "spdlog"
+  ]
+}
