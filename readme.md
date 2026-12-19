@@ -1,5 +1,11 @@
 # Véra — Issues With Past Friends - @uselucent ( credits )
 
+# short story
+
+he paid me 275 i think, and around 3 months later the full thing was done and instead of getting his rebrand he blocked me, so these are the sources he sent to me lol ( he can still dm me and get the updated menu if he wants ) 
+
+# full story
+
 Before anyone jumps to conclusions, I want to explain the entire situation from the beginning because there's a lot of context that I feel is being overlooked, and I don't think it's fair for anyone to form an opinion based on half of the story. I'm not going to sit here and pretend I handled every single part of this perfectly, because I didn't, and I'm more than willing to acknowledge where I went wrong. However, there's a difference between taking accountability for my own mistakes and allowing people to completely misrepresent what happened, what I offered, and the amount of work I actually put into this project.
 
 Hi, I'm Lucent. I'm a developer, primarily known through my showcases involving AI aimbots, and for the past three months I've been working on a project involving Lnnr, the owner of Clarity.moe, and Gavo (!), the owner of VantageDMA and LynkHQ. Throughout this arrangement, Lnnr paid me $275, while Gavo paid me approximately $315, if I'm remembering correctly. I have proof of the payments, conversations, agreements, and development work, so I'm not just making claims without having anything to support them.
