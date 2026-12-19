@@ -2,7 +2,7 @@
 
 # short story
 
-he paid me 275 i think, and around 3 months later the full thing was done and instead of getting his rebrand he blocked me, so these are the sources he sent to me lol ( he can still dm me and get the updated menu if he wants ) 
+lnnr ( owner of clarity.moe ) paid me 275 i think, and around 3 months later the full thing was done and instead of getting his rebrand he blocked me, so these are the sources he sent to me lol ( he can still dm me and get the updated menu if he wants ) oh and yes i agree to dickriding and wtv else but scammin? nah, for gavo we kinda recently made up, so he can obv resell still for free since he paid in full, guys they also use ai a fuckton js check the codebase ai slop warriors. all methods and shi in the source.
 
 # full story
 
