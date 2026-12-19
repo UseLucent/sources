@@ -1,6 +1,6 @@
 # Véra — Issues With Past Friends - @uselucent ( credits )
 
-if the source doesnt work blame the ai slop warriors from clarity, ill work on this source for free and leak it w free updates in another repo btw!!!!
+if the source doesnt work blame the ai slop warriors from clarity, ill work on this source for free and leak it w free updates in another repo btw!!!! or you guys can be like lnnr and use a prompt w chatgpt free trial and uhhh js fix it yourself lowkey either or but ill update for free.
 
 # short story
 
