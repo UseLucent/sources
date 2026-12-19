@@ -1,4 +1,4 @@
-# Véra — Issues With Past Friends
+# Véra — Issues With Past Friends - @uselucent ( credits )
 
 Before anyone jumps to conclusions, I want to explain the entire situation from the beginning because there's a lot of context that I feel is being overlooked, and I don't think it's fair for anyone to form an opinion based on half of the story. I'm not going to sit here and pretend I handled every single part of this perfectly, because I didn't, and I'm more than willing to acknowledge where I went wrong. However, there's a difference between taking accountability for my own mistakes and allowing people to completely misrepresent what happened, what I offered, and the amount of work I actually put into this project.
 
